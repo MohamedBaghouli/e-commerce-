@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ATELIER | Premium Management Dashboard</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Scripts -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-surface": "#1a1c1e",
+                "surface-dim": "#dadadc",
+                "primary": "#003ec7",
+                "surface-tint": "#004ced",
+                "on-primary-fixed": "#001452",
+                "inverse-primary": "#b7c4ff",
+                "on-surface-variant": "#434656",
+                "surface-container-low": "#f3f3f6",
+                "error": "#ba1a1a",
+                "outline-variant": "#c3c5d9",
+                "on-tertiary-fixed": "#3c0800",
+                "on-primary": "#ffffff",
+                "primary-container": "#0052ff",
+                "on-error": "#ffffff",
+                "background": "#f9f9fc",
+                "secondary-fixed": "#e2e2e5",
+                "secondary-container": "#e2e2e5",
+                "on-tertiary-fixed-variant": "#891e00",
+                "on-error-container": "#93000a",
+                "surface": "#f9f9fc",
+                "tertiary": "#952200",
+                "tertiary-container": "#bf3003",
+                "surface-container-lowest": "#ffffff",
+                "surface-container": "#eeeef0",
+                "surface-container-highest": "#e2e2e5",
+                "outline": "#737688",
+                "on-background": "#1a1c1e",
+                "secondary-fixed-dim": "#c6c6c9",
+                "secondary": "#5d5e61",
+                "on-secondary-container": "#636467",
+                "inverse-surface": "#2f3133",
+                "on-tertiary": "#ffffff",
+                "tertiary-fixed": "#ffdbd2",
+                "surface-variant": "#e2e2e5",
+                "inverse-on-surface": "#f0f0f3",
+                "surface-bright": "#f9f9fc",
+                "on-secondary-fixed": "#1a1c1e",
+                "on-secondary-fixed-variant": "#454749",
+                "on-secondary": "#ffffff",
+                "error-container": "#ffdad6",
+                "primary-fixed-dim": "#b7c4ff",
+                "tertiary-fixed-dim": "#ffb4a1",
+                "on-primary-container": "#dfe3ff",
+                "surface-container-high": "#e8e8ea",
+                "on-primary-fixed-variant": "#0038b6",
+                "primary-fixed": "#dde1ff",
+                "on-tertiary-container": "#ffddd5"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "fontFamily": {
+                "headline": ["Manrope"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9f9fc;
+        }
+        h1, h2, h3, .brand-font {
+            font-family: 'Manrope', sans-serif;
+        }
+        .custom-bezier {
+            transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .no-line-rule {
+            border: none !important;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- SideNavBar Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 border-none bg-[#f3f3f6] dark:bg-slate-900 flex flex-col h-full py-8 px-6 z-50">
+<div class="mb-10">
+<span class="text-2xl font-black tracking-tighter text-[#1a1c1e] dark:text-white uppercase">ATELIER</span>
+<p class="text-[10px] uppercase tracking-widest text-slate-500 mt-1 font-bold">Premium Management</p>
+</div>
+<nav class="flex-1 space-y-2">
+<!-- Dashboard Active -->
+<a class="flex items-center gap-3 py-3 px-4 rounded-lg text-[#1a1c1e] dark:text-white font-bold border-r-4 border-[#003ec7] bg-[#e8e8ea] dark:bg-slate-800 transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-['Manrope'] font-semibold tracking-tight text-sm">Dashboard</span>
+</a>
+<!-- Inventory -->
+<a class="flex items-center gap-3 py-3 px-4 rounded-lg text-slate-500 dark:text-slate-400 font-medium hover:text-[#1a1c1e] dark:hover:text-white hover:bg-[#e8e8ea] dark:hover:bg-slate-800 transition-colors duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-['Manrope'] font-semibold tracking-tight text-sm">Inventory</span>
+</a>
+<!-- Orders -->
+<a class="flex items-center gap-3 py-3 px-4 rounded-lg text-slate-500 dark:text-slate-400 font-medium hover:text-[#1a1c1e] dark:hover:text-white hover:bg-[#e8e8ea] dark:hover:bg-slate-800 transition-colors duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="font-['Manrope'] font-semibold tracking-tight text-sm">Orders</span>
+</a>
+<!-- Customers -->
+<a class="flex items-center gap-3 py-3 px-4 rounded-lg text-slate-500 dark:text-slate-400 font-medium hover:text-[#1a1c1e] dark:hover:text-white hover:bg-[#e8e8ea] dark:hover:bg-slate-800 transition-colors duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-['Manrope'] font-semibold tracking-tight text-sm">Customers</span>
+</a>
+<!-- Logs -->
+<a class="flex items-center gap-3 py-3 px-4 rounded-lg text-slate-500 dark:text-slate-400 font-medium hover:text-[#1a1c1e] dark:hover:text-white hover:bg-[#e8e8ea] dark:hover:bg-slate-800 transition-colors duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-['Manrope'] font-semibold tracking-tight text-sm">System Logs</span>
+</a>
+</nav>
+<div class="mt-auto pt-8 border-t border-slate-200 dark:border-slate-800 space-y-2">
+<button class="w-full bg-gradient-to-r from-primary to-primary-container text-white rounded-lg py-3 px-4 font-['Manrope'] font-bold text-sm mb-6 shadow-lg shadow-primary/20 active:scale-95 transition-transform">
+                New Product
+            </button>
+<a class="flex items-center gap-3 py-2 px-4 text-slate-500 hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-xs font-semibold uppercase tracking-wider">Settings</span>
+</a>
+<a class="flex items-center gap-3 py-2 px-4 text-slate-500 hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+<span class="text-xs font-semibold uppercase tracking-wider">Support</span>
+</a>
+<div class="flex items-center gap-3 mt-6 px-4">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="portrait of a professional creative director in a minimalist studio setting with soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAy7voXG6346j5gXT9jpdcKJzfFqVnjsk43j3s7JWZ6maaTLDDCJ7R86xnm6zjsyTTspdmgKc4r7rrRY0svwRSTk5mUpi07EfUqVn1RmztG-WOmAtvZyABpXw2SaMqXWVZg2AfTCsvMoG2WeCvihU_u3gwc8pk8SnjwSXKO-MLF-WHl6bWYlnGCR7VGY_yCT5Fh4ijko-05v0WJjpvWHQjrC54isWLxnZy8twlVpEvqZJnBXWjkLl4h0Kqo0K8aIWbXnkLlL14Juco"/>
+<div class="overflow-hidden">
+<p class="text-sm font-bold truncate">Julian Vane</p>
+<p class="text-[10px] text-slate-500 uppercase">Admin profile photo</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] z-40 bg-[#f9f9fc]/80 dark:bg-slate-950/80 backdrop-blur-xl flex justify-between items-center h-20 px-8 ml-64 no-line-rule">
+<div class="flex items-center gap-4">
+<h1 class="text-xl font-black text-[#1a1c1e] dark:text-white uppercase font-headline tracking-tighter">ATELIER</h1>
+<div class="h-4 w-[1px] bg-outline-variant/30"></div>
+<span class="text-slate-400 font-medium text-sm">Dashboard Overview</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative hidden lg:block">
+<input class="bg-surface-container-high border-none rounded-full px-6 py-2 text-sm w-64 focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Search analytics..." type="text"/>
+<span class="material-symbols-outlined absolute right-4 top-2 text-slate-400 text-sm" data-icon="search">search</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors relative">
+<span class="material-symbols-outlined text-slate-600" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full"></span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-slate-600" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-64 pt-20 p-8 min-h-screen">
+<!-- KPI Section -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+<!-- Total Sales -->
+<div class="bg-surface-container-lowest rounded-lg p-6 flex flex-col justify-between group hover:bg-surface-bright transition-all custom-bezier">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-1">Total Sales</p>
+<h2 class="text-3xl font-black font-headline tracking-tighter">$142,850.00</h2>
+</div>
+<div class="p-2 bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary" data-icon="payments">payments</span>
+</div>
+</div>
+<div class="mt-6 flex items-end justify-between">
+<div class="flex items-center gap-1 text-emerald-600 text-sm font-bold">
+<span class="material-symbols-outlined text-xs" data-icon="trending_up">trending_up</span>
+                        +12.4%
+                    </div>
+<!-- Mini Chart Visualization -->
+<div class="flex items-end gap-1 h-8">
+<div class="w-1 bg-primary/20 h-3 rounded-full"></div>
+<div class="w-1 bg-primary/40 h-5 rounded-full"></div>
+<div class="w-1 bg-primary/60 h-4 rounded-full"></div>
+<div class="w-1 bg-primary/80 h-7 rounded-full"></div>
+<div class="w-1 bg-primary h-8 rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- New Customers -->
+<div class="bg-surface-container-lowest rounded-lg p-6 flex flex-col justify-between group hover:bg-surface-bright transition-all custom-bezier">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-1">New Customers</p>
+<h2 class="text-3xl font-black font-headline tracking-tighter">1,240</h2>
+</div>
+<div class="p-2 bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary" data-icon="person_add">person_add</span>
+</div>
+</div>
+<div class="mt-6 flex items-end justify-between">
+<div class="flex items-center gap-1 text-emerald-600 text-sm font-bold">
+<span class="material-symbols-outlined text-xs" data-icon="trending_up">trending_up</span>
+                        +8.2%
+                    </div>
+<div class="flex items-end gap-1 h-8">
+<div class="w-1 bg-primary/20 h-6 rounded-full"></div>
+<div class="w-1 bg-primary/40 h-4 rounded-full"></div>
+<div class="w-1 bg-primary/60 h-7 rounded-full"></div>
+<div class="w-1 bg-primary/80 h-5 rounded-full"></div>
+<div class="w-1 bg-primary h-6 rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Low Stock Alerts -->
+<div class="bg-surface-container-lowest rounded-lg p-6 flex flex-col justify-between group hover:bg-surface-bright transition-all custom-bezier">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-1">Low Stock Alerts</p>
+<h2 class="text-3xl font-black font-headline tracking-tighter text-tertiary">24 Items</h2>
+</div>
+<div class="p-2 bg-tertiary/10 rounded-lg">
+<span class="material-symbols-outlined text-tertiary" data-icon="warning">warning</span>
+</div>
+</div>
+<div class="mt-6 flex items-end justify-between">
+<div class="flex items-center gap-1 text-tertiary text-sm font-bold uppercase tracking-tighter">
+                        Critical
+                    </div>
+<div class="flex items-end gap-1 h-8">
+<div class="w-1 bg-tertiary/20 h-8 rounded-full"></div>
+<div class="w-1 bg-tertiary/40 h-7 rounded-full"></div>
+<div class="w-1 bg-tertiary/60 h-6 rounded-full"></div>
+<div class="w-1 bg-tertiary/80 h-5 rounded-full"></div>
+<div class="w-1 bg-tertiary h-4 rounded-full"></div>
+</div>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-12 gap-8">
+<!-- Recent Orders Table -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest rounded-lg p-8">
+<div class="flex justify-between items-center mb-8">
+<h3 class="text-xl font-black font-headline tracking-tighter uppercase">Recent Orders</h3>
+<button class="text-sm font-bold text-primary hover:underline underline-offset-4 transition-all">View All Orders</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-[10px] uppercase tracking-widest text-slate-400 font-bold border-b border-surface-container-high">
+<th class="pb-4 font-bold">Order ID</th>
+<th class="pb-4 font-bold">Customer</th>
+<th class="pb-4 font-bold">Product</th>
+<th class="pb-4 font-bold">Amount</th>
+<th class="pb-4 font-bold text-center">Status</th>
+<th class="pb-4 font-bold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="text-sm">
+<tr class="group border-b border-surface-container-high/50 hover:bg-surface-bright transition-colors">
+<td class="py-5 font-medium text-slate-500">#ORD-9021</td>
+<td class="py-5">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="headshot of a stylish female customer in a clean modern environment with warm ambient lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9Wl1we7Wwxm4jVHWVWiLZdR8yC1Vj7t9c0UkrEKcmmM92uW4Ced72Y3nBPXk_0ly3eCM7DnzTvCr6rPHZSjcFjBGFWdnBOFIeLP87OWSWRPHqUHRARPsaadgstTnOiPJa2HCYLoZxctkJQCZ9c3NYyJpyuH4Vhs9AeR-CIfTZGZCjbujLQUGZJ4h2AaiMoUO2VaNSR6t4mvg91F3Ie0ONX36AxkPA40h_xcreyo9hj_kqMdqPUWwDqh43bP2y-lSYN2kauc1gQnc"/>
+<span class="font-bold">Elena Thorne</span>
+</div>
+</td>
+<td class="py-5 font-medium">Silk Wrap Dress</td>
+<td class="py-5 font-black">$450.00</td>
+<td class="py-5 text-center">
+<span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-black uppercase">Delivered</span>
+</td>
+<td class="py-5 text-right">
+<button class="material-symbols-outlined text-slate-400 hover:text-primary transition-colors" data-icon="more_horiz">more_horiz</button>
+</td>
+</tr>
+<tr class="group border-b border-surface-container-high/50 hover:bg-surface-bright transition-colors">
+<td class="py-5 font-medium text-slate-500">#ORD-8842</td>
+<td class="py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center font-bold text-xs">MA</div>
+<span class="font-bold">Marcus Aoki</span>
+</div>
+</td>
+<td class="py-5 font-medium">Ceramic Vase Set</td>
+<td class="py-5 font-black">$220.00</td>
+<td class="py-5 text-center">
+<span class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-[10px] font-black uppercase">Processing</span>
+</td>
+<td class="py-5 text-right">
+<button class="material-symbols-outlined text-slate-400 hover:text-primary transition-colors" data-icon="more_horiz">more_horiz</button>
+</td>
+</tr>
+<tr class="group border-b border-surface-container-high/50 hover:bg-surface-bright transition-colors">
+<td class="py-5 font-medium text-slate-500">#ORD-7612</td>
+<td class="py-5">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="portrait of a confident male customer with minimalist background and sharp architectural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtn9NGNFbnb0lD6gOuZXBFwvwXUUs8nT-AVyDxgMymeQJZZV5-HvgfdLliYv_w4YCLiX9Maqfxal-qydFTvvtpSJYciQrEaahqacpPVOWU21vZ6zjWtr0YYR466dlCKTn0UpmzGe_LISb8FPmgD9K5vS0EQ2Ithkm4xakdPuQW7F6jzD6wSUOxwDMTGEdlZU-BvZkauzk8ZRGesRmScjVO5MqGZVcNWWZkNcsJRD7bLQP99FfY0Gt49_RXXnEQ46pIhSE5Fiv0DW4"/>
+<span class="font-bold">David Chen</span>
+</div>
+</td>
+<td class="py-5 font-medium">Linen Blazer</td>
+<td class="py-5 font-black">$890.00</td>
+<td class="py-5 text-center">
+<span class="px-3 py-1 rounded-full bg-slate-100 text-slate-500 text-[10px] font-black uppercase">Cancelled</span>
+</td>
+<td class="py-5 text-right">
+<button class="material-symbols-outlined text-slate-400 hover:text-primary transition-colors" data-icon="more_horiz">more_horiz</button>
+</td>
+</tr>
+<tr class="group hover:bg-surface-bright transition-colors">
+<td class="py-5 font-medium text-slate-500">#ORD-6530</td>
+<td class="py-5">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="smiling woman portrait with soft natural lighting and neutral background aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuASxwcZcEoLEz86C-FnWNSh9oLVp6ULxo6PLa2065UU7SHEdgTEM6iV_5TJrMLSQaMeUqkSXk0zhHAI0kE2PQ0bVe43e5ty6ga_jHnF0YlhjNh8QQYzu7lqhKZbsaOtADcmUs7KfjyIOTNEMdZnaDoMwIWHlymXh2Wt2wzoyIHRPW8BAP94TZxGvW-eCIm5zJ9TcgLDFruNDMN_Pwbtmh-haFLS-l-SNm8Azki0AhenZk0afTRtMoMMcQh90JnI_rkAQG-GuqmF5bU"/>
+<span class="font-bold">Sophia Rossi</span>
+</div>
+</td>
+<td class="py-5 font-medium">Gold Accent Lamp</td>
+<td class="py-5 font-black">$315.00</td>
+<td class="py-5 text-center">
+<span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-black uppercase">Delivered</span>
+</td>
+<td class="py-5 text-right">
+<button class="material-symbols-outlined text-slate-400 hover:text-primary transition-colors" data-icon="more_horiz">more_horiz</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Sales by Category & System Log -->
+<div class="col-span-12 lg:col-span-4 space-y-8">
+<!-- Sales by Category -->
+<div class="bg-surface-container-lowest rounded-lg p-8">
+<h3 class="text-lg font-black font-headline tracking-tighter uppercase mb-6">Sales by Category</h3>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between text-xs font-bold uppercase tracking-widest mb-2">
+<span>Apparel</span>
+<span class="text-primary">65%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 65%;"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs font-bold uppercase tracking-widest mb-2">
+<span>Homeware</span>
+<span class="text-primary">20%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-primary/60 rounded-full" style="width: 20%;"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs font-bold uppercase tracking-widest mb-2">
+<span>Accessories</span>
+<span class="text-primary">15%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-primary/30 rounded-full" style="width: 15%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- System Log -->
+<div class="bg-surface-container-lowest rounded-lg p-8">
+<h3 class="text-lg font-black font-headline tracking-tighter uppercase mb-6">System Logs</h3>
+<div class="space-y-8 relative before:content-[''] before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[1px] before:bg-outline-variant/30">
+<!-- Log Item 1 -->
+<div class="relative pl-8">
+<div class="absolute left-0 top-1 w-[22px] h-[22px] bg-white border-2 border-primary rounded-full z-10 flex items-center justify-center">
+<div class="w-1.5 h-1.5 bg-primary rounded-full"></div>
+</div>
+<p class="text-sm font-bold">Bulk Order Confirmed</p>
+<p class="text-xs text-slate-500 mt-1">Order #B-5529 processed for 'Global Retail Inc'</p>
+<span class="text-[10px] font-bold text-slate-400 uppercase mt-2 block tracking-widest">2 MINS AGO</span>
+</div>
+<!-- Log Item 2 -->
+<div class="relative pl-8">
+<div class="absolute left-0 top-1 w-[22px] h-[22px] bg-white border-2 border-tertiary rounded-full z-10 flex items-center justify-center">
+<div class="w-1.5 h-1.5 bg-tertiary rounded-full"></div>
+</div>
+<p class="text-sm font-bold">Refund Requested</p>
+<p class="text-xs text-slate-500 mt-1">Customer #9910 requested refund for damaged item</p>
+<span class="text-[10px] font-bold text-slate-400 uppercase mt-2 block tracking-widest">45 MINS AGO</span>
+</div>
+<!-- Log Item 3 -->
+<div class="relative pl-8">
+<div class="absolute left-0 top-1 w-[22px] h-[22px] bg-white border-2 border-slate-300 rounded-full z-10 flex items-center justify-center">
+<div class="w-1.5 h-1.5 bg-slate-300 rounded-full"></div>
+</div>
+<p class="text-sm font-bold">Inventory Refill</p>
+<p class="text-xs text-slate-500 mt-1">200 units of 'Classic Tote' added to London Hub</p>
+<span class="text-[10px] font-bold text-slate-400 uppercase mt-2 block tracking-widest">3 HOURS AGO</span>
+</div>
+</div>
+<button class="w-full mt-8 py-3 text-xs font-bold uppercase tracking-widest text-slate-500 hover:text-on-surface border border-dashed border-outline-variant/50 rounded-lg transition-colors">
+                        View Full Activity Stream
+                    </button>
+</div>
+</div>
+</div>
+</main>
+</body></html>
