@@ -20,7 +20,7 @@ export default function Cart() {
   const total = subtotal + shipping;
 
   return (
-    <main className="pt-24 min-h-screen max-w-screen-2xl mx-auto px-8 pb-24">
+    <main className="pt-24 min-h-screen max-w-screen-2xl mx-auto px-8 pb-24 page-enter">
       <header className="py-12">
         <h1 className="text-5xl font-extrabold tracking-tighter font-headline">Your Bag</h1>
         <p className="mt-2 text-on-surface-variant font-medium">{items.length} item{items.length !== 1 && "s"} in your bag</p>
@@ -40,7 +40,7 @@ export default function Cart() {
           {/* Items Column */}
           <div className="flex-1 space-y-8">
             {items.map((item, i) => (
-              <article key={item.product_id} className="flex gap-6 p-6 bg-surface-container-low rounded-2xl">
+              <article key={item.product_id} className="cart-item flex gap-6 p-6 bg-surface-container-low rounded-2xl" style={{ animationDelay: `${i * 100}ms` }}>
                 <div className="w-40 h-40 rounded-xl overflow-hidden flex-shrink-0 bg-surface-container">
                   <img src={CART_IMGS[i % CART_IMGS.length]} alt={item.product_name} className="w-full h-full object-cover" />
                 </div>
@@ -57,11 +57,11 @@ export default function Cart() {
                   </div>
                   <div className="flex justify-between items-end">
                     <div className="flex items-center bg-surface-container rounded-full">
-                      <button onClick={() => updateQty(item.variant_sku || item.product_id, Math.max(1, item.quantity - 1))} className="w-10 h-10 flex items-center justify-center hover:bg-surface-container-high rounded-l-full transition-colors">
+                      <button onClick={() => updateQty(item.variant_sku || item.product_id, Math.max(1, item.quantity - 1))} className="cart-qty-btn w-10 h-10 flex items-center justify-center hover:bg-surface-container-high rounded-l-full">
                         <span className="material-symbols-outlined text-lg">remove</span>
                       </button>
                       <span className="w-10 text-center font-bold text-sm">{item.quantity}</span>
-                      <button onClick={() => updateQty(item.variant_sku || item.product_id, item.quantity + 1)} className="w-10 h-10 flex items-center justify-center hover:bg-surface-container-high rounded-r-full transition-colors">
+                      <button onClick={() => updateQty(item.variant_sku || item.product_id, item.quantity + 1)} className="cart-qty-btn w-10 h-10 flex items-center justify-center hover:bg-surface-container-high rounded-r-full">
                         <span className="material-symbols-outlined text-lg">add</span>
                       </button>
                     </div>

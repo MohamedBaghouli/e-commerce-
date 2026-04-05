@@ -22,9 +22,9 @@ export default function Login() {
 
   return (
     <main className="min-h-screen flex items-center justify-center bg-surface px-4">
-      <div className="w-full max-w-md">
+      <div className="w-full max-w-md auth-form">
         <div className="text-center mb-10">
-          <Link to="/" className="text-3xl font-black tracking-[-0.08em] font-headline">ATELIER</Link>
+          <Link to="/" className="text-3xl font-black tracking-[-0.08em] font-headline hover:scale-105 transition-transform duration-300 inline-block">ATELIER</Link>
           <p className="mt-3 text-on-surface-variant font-medium">Welcome back. Sign in to continue.</p>
         </div>
 
@@ -42,7 +42,7 @@ export default function Login() {
               <input
                 type="email" required value={email} onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full bg-surface-container rounded-xl pl-12 pr-4 py-3.5 text-sm border-none focus:ring-2 focus:ring-primary"
+                className="auth-input w-full bg-surface-container rounded-xl pl-12 pr-4 py-3.5 text-sm border-none focus:ring-2 focus:ring-primary"
               />
             </div>
           </div>
@@ -54,7 +54,7 @@ export default function Login() {
               <input
                 type="password" required value={password} onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full bg-surface-container rounded-xl pl-12 pr-4 py-3.5 text-sm border-none focus:ring-2 focus:ring-primary"
+                className="auth-input w-full bg-surface-container rounded-xl pl-12 pr-4 py-3.5 text-sm border-none focus:ring-2 focus:ring-primary"
               />
             </div>
           </div>
@@ -67,7 +67,7 @@ export default function Login() {
             <button type="button" className="text-sm font-bold text-primary hover:underline">Forgot password?</button>
           </div>
 
-          <button type="submit" className="w-full bg-gradient-to-r from-primary to-primary-container text-white font-bold py-4 rounded-full hover:shadow-lg hover:shadow-primary/30 transition-all">
+          <button type="submit" className="hero-btn w-full bg-gradient-to-r from-primary to-primary-container text-white font-bold py-4 rounded-full hover:shadow-lg hover:shadow-primary/30 active:scale-95">
             Sign In
           </button>
 

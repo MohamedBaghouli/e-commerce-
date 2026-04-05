@@ -1,6 +1,30 @@
 import { Link, useSearchParams } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef, useCallback } from "react";
 import { publicApi } from "../api/client";
+
+/* ── Staggered intersection observer for catalog cards ── */
+function useCatalogReveal() {
+  const gridRef = useRef(null);
+  useEffect(() => {
+    const el = gridRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+    );
+    const cards = el.querySelectorAll(".catalog-card");
+    cards.forEach((card) => obs.observe(card));
+    return () => obs.disconnect();
+  });
+  return gridRef;
+}
 
 const CATALOG_IMGS = [
   "https://lh3.googleusercontent.com/aida-public/AB6AXuBnR-rujyaS6nk2kqIm14rwLIbOvxQftKBGvnNJvLfSzKPr-deokMAbCGGhFGU04DyztbbZBp-whh22IWsU1nU51Vr_STl-U7qD3axxGwdXMzRNhmF10C953UWrd7y--dKvqp5KWKS8PIGB1GuOyNSQkUO7cxZM02ToSk6c6beEUtNfE-RPh6-k3ndWoE49WsV9otbOramt9Cbo1OQgUlG3Os0MI5mMK1oVe6KJZlZPTRQsA-iaU5yOdxyeUI_ylvPXGFxt7_-lLLE",
@@ -43,8 +67,10 @@ export default function Catalog() {
     ? "The latest additions to our catalog. Be the first to discover what's new."
     : "Refined essentials for the modern lifestyle. Explore our collection of meticulously crafted pieces designed to elevate your everyday.";
 
+  const gridRef = useCatalogReveal();
+
   return (
-    <main className="pt-24 min-h-screen max-w-screen-2xl mx-auto px-8">
+    <main className="pt-24 min-h-screen max-w-screen-2xl mx-auto px-8 page-enter">
       <header className="py-12 mb-8">
         <h1 className="text-5xl font-extrabold tracking-tighter mb-4 font-headline">{title}</h1>
         <p className="text-on-surface-variant text-lg max-w-2xl">
@@ -122,20 +148,20 @@ export default function Catalog() {
             </select>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-10">
+          <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-10">
             {filtered.map((p, i) => (
-              <article key={p.id} className="group">
+              <article key={p.id} className="catalog-card group" style={{ transitionDelay: `${(i % 6) * 80}ms` }}>
                 <Link to={`/products/${p.id}`}>
                   <div className="relative aspect-[3/4] mb-4 bg-surface-container-low rounded-lg overflow-hidden">
                     <img
                       src={CATALOG_IMGS[i % CATALOG_IMGS.length]}
                       alt={p.name}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="catalog-card-img w-full h-full object-cover"
                     />
                     {p.is_new && (
                       <span className="absolute top-4 left-4 bg-primary text-white text-[10px] font-black px-2 py-1 tracking-widest uppercase rounded-sm">New</span>
                     )}
-                    <button className="absolute bottom-4 right-4 bg-white/90 backdrop-blur text-primary p-3 rounded-full shadow-lg opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                    <button className="quick-add absolute bottom-4 right-4 bg-white/90 backdrop-blur text-primary p-3 rounded-full shadow-lg">
                       <span className="material-symbols-outlined">add_shopping_cart</span>
                     </button>
                   </div>
